@@ -1,0 +1,32 @@
+# System and editor files
+.DS_Store
+._*
+*.swp
+*~
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+secrets/
+*_secret.h
+*_secrets.h
+secrets.h
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Large, downloaded or generated files: on disk, not in git
+.render-tmp/

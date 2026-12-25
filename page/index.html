@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Snus can case for the Heltec V3</title>
+<meta name="description" content="Interactive 3D build guide for a mesh radio in an empty 70 mm Loop snus can: a Heltec WiFi LoRa 32 V3 board, an 800 mAh battery and a stub antenna. Turn the finished case, cut it open, play the ten assembly steps and pull all parts apart. A fit check with sliders tells whether your can is high enough, and drawings give the size of all seven cuts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+/* Colours of the can: coral plastic, cream letters, dark red ink. */
+:root{color-scheme:light dark;--stage:light-dark(#fbe3d6,#6a2f33);--page:light-dark(#fffaf5,#240c0f);--ink:light-dark(#3a0f14,#ffeee4);--soft:light-dark(#74403f,#e2b9ad);--line:light-dark(#3a0f1430,#ffeee433);--hot:light-dark(#cf3824,#ff8068);--onhot:light-dark(#ffffff,#2c080a);--deep:light-dark(#571a20,#170608);--ondeep:#ffece1;--can:light-dark(#f08a74,#e8755e);--canline:light-dark(#a53626,#5b1a14);--oncan:#380c11;--part:light-dark(#ffffff,#f3e6dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:16.5px/1.52 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.3vw,52px);font-weight:800;letter-spacing:-.012em}
+h2{font-size:clamp(28px,3.3vw,40px);font-weight:800;max-width:22ch;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:750}
+p,ul{margin:0}p{max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(44px,6.4vw,92px) max(5vw,16px)}
+.deep{background:var(--deep);color:var(--ondeep);--ink:var(--ondeep);--soft:#f0c4b6;--line:#ffece140;--hot:#ff8068;--onhot:#2c080a}
+.tint{background:var(--stage)}
+
+.hero{background:var(--stage);display:grid;grid-template:". stage" 1fr "head stage" auto "desk stage" auto ". stage" 1fr/minmax(320px,38fr) 62fr;column-gap:24px;padding-left:max(5vw,16px,50vw - 620px);min-height:min(92vh,860px)}
+.head{grid-area:head;padding-top:28px;display:grid;gap:16px}
+.head p{font-size:18px;max-width:44ch}
+.desk{grid-area:desk;padding:clamp(24px,3.4vw,44px) 0 28px;display:grid;gap:14px;align-content:start}
+#stage{grid-area:stage;position:relative;min-height:380px;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,#0000,#000 72px);mask-image:linear-gradient(90deg,#0000,#000 72px)}
+#view:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600;padding:16px}
+#leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#leads path{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.55}
+.tag{position:absolute;left:0;top:0;min-height:30px;padding:3px 10px;border:0;border-radius:6px;background:var(--page);font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tag[aria-pressed=true]{background:var(--hot);color:var(--onhot)}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+#say{min-height:9.4em;max-width:52ch;margin-top:8px}#say b{display:block;font-size:21px;font-weight:780;font-stretch:114%;line-height:1.2;margin-bottom:5px}
+.tabs,.pane{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pane{min-height:46px}
+.btn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:9px;background:transparent;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
+.btn:hover{background:var(--line)}.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed=true],.btn[aria-selected=true]{background:var(--ink);color:var(--page)}
+.btn.go{background:var(--hot);border-color:var(--hot);color:var(--onhot)}
+.zoom .btn{background:var(--page)}.sq{width:44px;padding:0;font-size:20px}
+.sl{display:flex;align-items:center;gap:10px;flex:1 1 220px;font-weight:600}
+.sl output{min-width:3.9em;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;height:44px;accent-color:var(--hot);margin:0;min-width:90px}
+
+svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+svg text{fill:var(--ink);font-weight:500}svg .b{font-weight:750}
+svg .can{fill:var(--can);stroke:var(--canline);stroke-width:var(--w)}.lip{fill:none;stroke:var(--canline);stroke-width:var(--w)}
+svg .sticker{fill:#f3897b;stroke:none}svg .logo{fill:#fff3e4;fill-rule:evenodd}
+svg .hole{fill:var(--page)}.deep svg .hole{fill:var(--deep)}svg .under{fill:#7a2219;stroke:var(--oncan);stroke-width:var(--w)}svg .hid{fill:none;stroke:var(--canline);stroke-width:calc(var(--w)*1.2);stroke-dasharray:calc(var(--w)*5) calc(var(--w)*4)}
+svg .cut{stroke:var(--hot);stroke-width:calc(var(--w)*2.6);stroke-dasharray:calc(var(--w)*8) calc(var(--w)*5)}
+svg circle.cut:not(.hole){fill:none}
+svg .dim,svg .seam{fill:none;stroke:var(--ink);stroke-width:calc(var(--w)*1.3)}svg .dim.on{stroke:var(--oncan)}svg text.on{fill:var(--oncan)}svg text.inl{fill:#22272b}svg text.big{font-size:1.5em}svg .seam{stroke:var(--canline);stroke-width:calc(var(--w)*2)}
+svg .table{stroke:var(--ink);stroke-width:calc(var(--w)*2);fill:none}
+svg .cell{fill:#c3c9ce;stroke:#5c646b;stroke-width:var(--w)}svg .kapton{fill:#dc9a2a;stroke:#8a5a0c;stroke-width:var(--w)}svg .foam{fill:#4a4d53}svg .cork{fill:#cda272;stroke:#7d5a33;stroke-width:var(--w)}svg .tape{fill:#cdbfae;stroke:#85786a;stroke-width:calc(var(--w)*.7)}svg .film{fill:#8fc3da;stroke:#3f7f9c;stroke-width:var(--w)}
+svg .pcb{fill:var(--part);stroke:#4a4440;stroke-width:var(--w)}svg .chip{fill:#25262a}svg .steel{fill:#b9bdc0;stroke:#5a5e61;stroke-width:var(--w)}svg .cream{fill:#eadbb4;stroke:#7b6a3c;stroke-width:var(--w)}svg .acrylic{fill:#dbe8ee;stroke:#64808e;stroke-width:var(--w)}svg .glass{fill:#15181c}svg .brass{fill:#c9a13f}svg .spring{fill:none;stroke:#a87b1c;stroke-width:.62}svg .plug{fill:#e9e2d8;stroke:#8f857a;stroke-width:var(--w)}svg .plugbody{fill:#fffdf6;stroke:#7b6a3c;stroke-width:var(--w)}
+svg .pin{fill:#b3a68d}svg .wire{fill:none;stroke-width:1.15}svg .plus{stroke:#c4262e}svg .minus{stroke:#1c1c1f}svg .halo{stroke:light-dark(#0000,#ffeee4b0);stroke-width:1.75}
+svg .gap{stroke:var(--ink);stroke-width:calc(var(--w)*1.5);fill:none}svg .air{fill:var(--hot)}svg .bad{fill:var(--hot)}
+
+.fit{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}
+.fit .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px}
+.ins label{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:650}.ins input{grid-column:1/-1}.ins output{font-variant-numeric:tabular-nums;font-size:20px;font-weight:750}.ins small{grid-column:1/-1;font-size:14.5px;font-weight:400;color:var(--soft)}
+#verdict{font-size:clamp(20px,2.2vw,26px);line-height:1.3;max-width:46ch;text-wrap:pretty}#verdict b{font-weight:800;font-stretch:114%}#verdict.no b,#verdict.nearly b{color:var(--hot)}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}.presets{display:flex;flex-wrap:wrap;gap:8px}
+
+.cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px;margin-top:38px}
+figure{margin:0;display:grid;gap:14px;align-content:start}figcaption{display:grid;gap:6px}figcaption p,.soft{color:var(--soft)}
+.wide{grid-column:1/-1}
+.cuts .draw{max-width:470px}.cuts .wide .draw{max-width:none}
+.wide figcaption{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 64px}.wide figcaption h3{grid-column:1/-1}
+.print{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px 64px;align-items:center;margin-top:52px;padding-top:40px;border-top:1.5px solid var(--line)}
+.print img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+
+.plugs{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px 72px;align-items:center;margin-top:34px}
+.plugs ol,.plain{list-style:none;padding:0;margin:0;display:grid;gap:18px}.plugs li p{color:var(--soft)}
+
+.nb{white-space:nowrap}
+.tools{margin-top:18px}
+.parts{list-style:none;margin:34px 0 0;padding:0;border-bottom:1.5px solid var(--line)}
+.parts li{border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,4fr) auto;gap:4px 32px;padding:13px 0;align-items:center}
+.parts .nums{color:var(--soft);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 72px;margin-top:32px}
+.two ul{padding-left:1.15em;display:grid;gap:10px;margin-top:12px}
+.src{margin-top:44px;padding-top:26px;border-top:1.5px solid var(--line);display:grid;gap:12px}.src ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px}.src a{display:inline-block;padding:5px 0}
+
+@media(max-width:920px){
+  .hero{grid-template:"head" auto "stage" auto "desk" auto/minmax(0,1fr);padding-right:max(5vw,16px);min-height:0}
+  .head{padding-top:26px}#stage{height:min(54vh,520px);margin-inline:calc(-1*max(5vw,16px))}.desk{padding-top:14px}#say{min-height:7.4em;max-width:none}
+  .cuts,.print,.plugs,.two,.ans{grid-template-columns:minmax(0,1fr)}.wide figcaption{grid-template-columns:minmax(0,1fr)}
+  .parts li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.parts li>*{grid-column:1}.parts li .btn{grid-column:2;grid-row:1/span 3}
+}
+@media(max-width:640px){.fit .ins{grid-template-columns:minmax(0,1fr)}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs .btn{padding:0 4px}.pane .btn{padding:0 13px}#say{min-height:12.6em}.head p{font-size:17px}}
+</style></head><body>
+
+<section class="hero">
+  <div class="head">
+    <h1>A mesh radio in a snus can</h1>
+    <p>A Heltec V3 radio board, its battery and a stub antenna go into an empty Loop can. Seven cuts, no glue, nothing printed.</p>
+  </div>
+  <div id="stage">
+    <canvas id="view" aria-label="3D view of the case. Drag to turn it."></canvas>
+    <svg id="leads" aria-hidden="true" hidden><path d=""></path></svg><div id="tags" hidden></div>
+    <div id="wait" role="status">Loading the 3D model</div>
+    <div class="zoom"><button class="btn sq" id="zin" aria-label="Zoom in">+</button><button class="btn sq" id="zout" aria-label="Zoom out">−</button><button class="btn" id="zreset">Reset view</button></div>
+  </div>
+  <div class="desk">
+    <div class="tabs" id="tabs" role="tablist" aria-label="What to show">
+      <button class="btn" role="tab" data-mode="use" id="tab-use" aria-controls="pane-use">Finished</button>
+      <button class="btn" role="tab" data-mode="steps" id="tab-steps" aria-controls="pane-steps">Assembly</button>
+      <button class="btn" role="tab" data-mode="parts" id="tab-parts" aria-controls="pane-parts">All parts</button>
+    </div>
+    <div class="pane" id="pane-use" role="tabpanel" aria-labelledby="tab-use"><button class="btn" id="inside" aria-pressed="false">Lids off</button><button class="btn" id="cut" aria-pressed="false">Cut open</button><button class="btn" id="cable" aria-pressed="true">USB cable</button></div>
+    <div class="pane" id="pane-steps" role="tabpanel" aria-labelledby="tab-steps" hidden><button class="btn" id="prev">Back</button><button class="btn go" id="next">Next</button><button class="btn" id="play">Play all</button><label class="sl">Step<input type="range" id="time" min="0" max="10" step="0.01" value="0"><output id="timeOut"></output></label></div>
+    <div class="pane" id="pane-parts" role="tabpanel" aria-labelledby="tab-parts" hidden><label class="sl">Pull apart<input type="range" id="pull" min="0" max="100" value="100"><output id="pullOut">100 %</output></label></div>
+    <p id="say" role="status"></p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Will your can close over it?</h2>
+  <div class="fit">
+    <p>The parts fill the can almost to the lid, so a millimetre decides. Measure these three with a ruler and set them here. The cutting sizes further down follow.</p>
+    <div class="ins">
+      <label for="inH">Closed can<output id="inHOut"></output><input type="range" id="inH" min="19" max="26" step="0.1" value="22"><small>22 mm is worked out from photos and can be 1 mm off.</small></label>
+      <label for="inCell">Battery thickness<output id="inCellOut"></output><input type="range" id="inCell" min="4" max="10" step="0.1" value="8"><small>8 mm is printed in its type number, 802540.</small></label>
+      <label for="inSpring">Wi-Fi spring, above the board<output id="inSpringOut"></output><input type="range" id="inSpring" min="4" max="8" step="0.1" value="5.7"><small>5.7 mm on the kit photo, 6.6 mm in the maker’s file.</small></label>
+    </div>
+    <div class="ans"><div><p id="verdict" role="status"></p><p class="soft" id="need"></p></div><div class="presets"><button class="btn" data-h="22">Can from the photos</button><button class="btn" data-h="24">24 mm can</button><button class="btn" data-h="20.8">20.8 mm can</button></div></div>
+    <div id="side"></div>
+  </div>
+</div></section>
+
+<section class="band deep"><div class="wrap">
+  <h2>Seven cuts with a sharp knife and a drill</h2>
+  <div class="cuts">
+    <figure><div class="draw" id="cutLid"></div><figcaption><h3>Main lid, from above</h3><p>Cut out the flat layer in the middle. Then turn the lid over and take 27 mm out of the thin ring on the USB side, up to the flat edge: the two buttons of the board stand there. The flat top and the wall above the 13 mm notch stay whole.</p></figcaption></figure>
+    <figure><div class="draw" id="cutTop"></div><figcaption><h3>Small lid, from above</h3><p>The middle of the window lies 1.2 mm right of and 1.9 mm above the middle of the lid. Turn the lid over and take 27 mm out of the thin ring on the side of the L, for the same two buttons.</p></figcaption></figure>
+    <figure class="wide"><div class="draw" id="cutWall"></div><figcaption><h3>Side wall, laid flat, seen from outside</h3><p>The notch is 13 mm wide and goes from <span id="nLow"></span> to <span id="nHigh"></span> mm above the table. <span id="nText"></span></p><p>Start the hole small and open it step by step to 6.5 mm. Cut away from your fingers: thin polypropylene lets the blade slip.</p></figcaption></figure>
+  </div>
+  <div class="print"><img src="template.png" width="2480" height="1748" alt="Cutting template in true size: both lids, the side wall, and the outlines of sheet, pane, foam and tape."><div class="plain"><h3>Template in true size</h3><p class="soft">Save the picture and print it at 100 %, not “fit to page”. The 50 mm line on it must measure 50 mm. It is drawn for a 22 mm can with an 8 mm battery.</p></div></div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>Antenna first, then the battery</h2>
+  <div class="plugs">
+    <figure><div class="draw" id="socket"></div><figcaption><p>The board from below. Its underside is marked + and − beside the socket.</p></figcaption></figure>
+    <ol>
+      <li><h3>Antenna</h3><p>Click the cable on and screw the antenna to its socket before there is power. A radio that sends without its antenna can be damaged.</p></li>
+      <li><h3>Battery</h3><p>Red to plus, on the PRG side. There is no standard for these plugs, so <a href="https://github.com/heyitsyang/W9ETC-Meshtastic-Solar-Node#notes">some batteries come wired the other way round</a>, and that usually kills the board. If yours is reversed, swap the two contacts in the plug, one at a time so that they never touch.</p></li>
+      <li><h3>USB-C</h3><p>Runs the board and charges the battery. <a href="https://meshtastic.org/docs/hardware/devices/heltec-automation/lora32/?heltec=v3">Meshtastic advises a <span class="nb">USB-A</span> to <span class="nb">USB-C</span> cable</a>, because charging can fail with <span class="nb">USB-C</span> at both ends. Charge on a surface that cannot burn, and stop using a battery that is swollen or dented.</p></li>
+      <li><h3>Switching off</h3><p>There is no switch. With Meshtastic, hold PRG for about four seconds and let go; this works from 30 seconds after the start. The button is under the small lid.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>What goes in</h2><p class="tools">Tools: a sharp knife, a ruler, a pen, a drill with a 6.5 mm bit or a step bit, fine sandpaper, scissors, a small spanner for the nut, and thin clear tape.</p><ul class="parts" id="list"></ul></div></section>
+
+<section class="band deep"><div class="wrap">
+  <h2>This version: checked on the screen only</h2>
+  <div class="two"><div><h3>Checked</h3><ul id="checked"></ul></div><div><h3>Still open</h3><ul id="open"></ul></div></div>
+  <div class="src"><h3>Sources</h3><ul>
+    <li><a href="https://heltec.org/project/wifi-lora-32-v3">Heltec: board and spring antenna</a></li>
+    <li><a href="https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA_V3.2.pdf">Heltec: datasheet</a></li>
+    <li><a href="https://resource.heltec.cn/download/3D/WiFi%20LoRa%2032%20V3(1).STEP">Heltec: CAD file, 30 MB</a></li>
+    <li><a href="https://meshtastic.org/docs/hardware/devices/heltec-automation/lora32/buttons/">Meshtastic: buttons</a></li>
+    <li><a href="https://meshtastic.org/docs/configuration/radio/display/">Meshtastic: Flip Screen</a></li>
+    <li><a href="https://www.savjo.com/savjo-design-collection-70-mm/">Snus cans, 70 mm</a></li>
+  </ul></div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="dims.js"></script>
+<script src="project.js"></script>
+<script src="drawings.js"></script>
+<script src="parts.js"></script>
+<script src="can.js"></script>
+<script src="bought.js"></script>
+<script src="model.js"></script>
+<script src="viewer.js"></script>
+</body></html>
