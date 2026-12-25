@@ -8,6 +8,8 @@
 
 `ESP32-S3` · `LoRa SX1262` · `Meshtastic` · `800 mAh` · `7 cuts` · `nothing printed`
 
+### [▶ Open the interactive 3D guide](https://fabianwgl.github.io/snus-can-mesh/page/)
+
 </div>
 
 ## The real one
@@ -73,7 +75,9 @@ Measure your closed can: **21.3 mm is the minimum, 21.9 mm with the stop strips.
 
 ## Interactive 3D guide
 
-Turn it, cut it open, step through the build, check your can. It is the [`page/`](page) folder, no build step:
+**[Open it in the browser](https://fabianwgl.github.io/snus-can-mesh/page/)**: turn it, cut it open, step through the build, check your can.
+
+Or run it yourself. It is the [`page/`](page) folder, no build step:
 
 ```sh
 git clone https://github.com/fabianwgl/snus-can-mesh.git
@@ -89,4 +93,6 @@ Parts list, height budget, cut sizes, what is measured and what is assumed, file
 
 ---
 
-<sub>Hobby project, not connected with or endorsed by Loop, Heltec or Meshtastic. Their names and marks belong to them. The can is recycled packaging: wash the nicotine dust out first, and keep nicotine products away from children.</sub>
+[MIT licence](LICENSE)
+
+<sub>Hobby project, not connected with or endorsed by Loop, Heltec or Meshtastic. Their names, logos and label designs belong to them and are not covered by the licence. The can is recycled packaging: wash the nicotine dust out first, and keep nicotine products away from children.</sub>
